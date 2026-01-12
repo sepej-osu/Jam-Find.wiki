@@ -2,6 +2,26 @@
 
 This page explains how to set up the JamFind project and the basic rules the team follows when working on the code.
 
+## Required Programs
+
+* Git
+
+* Docker Desktop
+
+* A code editor such as VS Code
+
+* A web browser
+
+## Optional but Helpful Programs
+
+* Python 3 if running backend without Docker
+
+* Node.js and npm if running frontend without Docker
+
+* Postman or Insomnia for testing API endpoints
+
+* SQLite browser tool for viewing the database file
+
 ## Technology Stack
 
 * Backend uses FastAPI with Python
@@ -13,6 +33,24 @@ This page explains how to set up the JamFind project and the basic rules the tea
 * Docker is used for local development
 
 * Tabler is used for the user interface
+
+# Important Links
+
+* Repository: https://github.com/sepej-osu/Jam-Find
+
+* Wiki: https://wiki.jamfind.com
+
+* Task Board: https://tasks.jamfind.com
+
+* Project Site: https://jamfind.com
+
+## How to Clone the Repo
+
+1. Open a terminal
+
+2. Run the following command: git clone https://github.com/sepej-osu/Jam-Find.git
+
+3. Change into the project folder: cd Jam-Find
 
 ## Repository Structure
 
@@ -59,3 +97,5 @@ SQLite data is saved using a Docker volume, so data is not lost.
 * Manual testing is used for MVP features
 
 * Core user flows are tested before demos
+
+* API endpoints can be tested using Postman or a browser
