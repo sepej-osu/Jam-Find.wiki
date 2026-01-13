@@ -28,15 +28,7 @@ Date: 2026-01-09
 
 * Reason: Supporting a mobile app would increase development effort and risk.
 
-## Decision 3 Use SQLite for MVP
-
-* Date: 2026-01-09
-
-* Decision: Use SQLite as the database for the MVP
-
-* Reason: SQLite is simple, lightweight, and sufficient for the expected project scale.
-
-## Decision 4 Use Docker for Development
+## Decision 3 Use Docker for Development
 
 * Date: 2026-01-09
 
@@ -44,7 +36,7 @@ Date: 2026-01-09
 
 * Reason: Docker provides consistent environments for all team members.
 
-## Decision 5 Choose Tech Stack
+## Decision 4 Choose Tech Stack
 
 * Date: 2026-01-09
 
@@ -52,7 +44,7 @@ Date: 2026-01-09
 
 * Reason: FastAPI is fast and easy to develop with, and React is flexible and widely used for building user interfaces.
 
-## Decision 6 Choose Testing Approach
+## Decision 5 Choose Testing Approach
 
 * Date: 2026-01-09
 
