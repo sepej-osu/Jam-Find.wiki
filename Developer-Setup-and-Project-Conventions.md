@@ -28,11 +28,11 @@ This page explains how to set up the JamFind project and the basic rules the tea
 
 * Frontend uses React
 
-* Database uses SQLite
+* Database through Firebase
+
+* Media storage through Firebase
 
 * Docker is used for local development
-
-* Tabler is used for the user interface
 
 # Important Links
 
@@ -40,9 +40,9 @@ This page explains how to set up the JamFind project and the basic rules the tea
 
 * Wiki: https://wiki.jamfind.com
 
-* Task Board: https://tasks.jamfind.com
+* Task Board: https://tasks.jamfind.com (private)
 
-* Project Site: https://jamfind.com
+* Project Site: https://jamfind.com (currently points to repository)
 
 ## How to Clone the Repo
 
