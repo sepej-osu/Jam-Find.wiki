@@ -1,4 +1,4 @@
-# Jam Find Wiki
+# Jam Find Wiki Overview
 
 Here you will find information on different aspects of Jam Find's development process.
 
