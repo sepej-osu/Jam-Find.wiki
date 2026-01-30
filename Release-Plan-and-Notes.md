@@ -48,6 +48,8 @@ This page documents the planned milestones, weekly focus, demo expectations, and
 
 * User profile creation and editing
 
+* Location support for user profiles (city and state using Google Maps API)
+
 * Creating and viewing posts
 
 * Searching and filtering posts
@@ -59,6 +61,8 @@ This page documents the planned milestones, weekly focus, demo expectations, and
 * Create a user account
 
 * Edit profile information
+
+* Add or update location using city or address search
 
 * Create a post looking for jam partners
 
