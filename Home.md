@@ -1,10 +1,16 @@
 # Jam Find Wiki Overview
-
 Here you will find information on different aspects of Jam Find's development process.
 
-**Project Overview & Goals**
+## Project Overview & Goals
+### Intro
+Jam Find is a web and mobile application that helps musicians connect with one another that will allow musicians to create online profiles with their relevant music related details such as the genres of music they like to play, the instruments they play and their respective skill levels, and their location. Users will be able to make and browse posts for musicians seeking other musicians for collaboration. If a user finds a post or user that they align with, they can send a message to the other person and set up a jam session if they both agree. Jam Find seeks to improve and facilitate the process that musicians have to go through to find other people to jam with by providing a dedicated platform with all the tools to meet the right musicians.
 
-A summary of the problem, who benefits, and what “success” looks like for Jam Find
+### The Problem
+The problem that Jam Find addresses is that musicians and artists often struggle to find others to collaborate with. Traditional methods such as flyers, word of mouth, craigslist, or general social media groups are inefficient and do not provide useful filters. This makes it slow and frustrating to connect with the right people. The closest existing product to our proposed solution is [BandMix.com](http://bandmix.com/), but many features such as direct messaging are locked behind paywalls, making finding other people to jam with frustrating if you do not pay for the service. We aim to provide free, safe messaging plus many other features in our application.
+
+### The solution
+Jam Find aims to solve this issue by giving musicians a simple and modern platform consisting of a web application as well as mobile application so users can easily access Jam Find on the go. Users will be able to create profiles, filter searches by location, instrument, genre, and share audio and/or video samples of their music. Features such as reviews, comments, and notifications will help build trust and improve communication. Success will be measured by the number of users who join and overall satisfaction with the platform. By providing a dedicated tool for collaboration, Jam Find fills a gap in the music community. The app will make it easier for musicians to connect, learn from one another, and create together. In doing so, it will support both personal growth and professional opportunities for artists of all backgrounds
+
 
 **Team Standards for Development**
 
