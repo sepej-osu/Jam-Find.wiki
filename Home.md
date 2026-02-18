@@ -37,6 +37,8 @@ Jam Find's requirements in condensed form. This wiki page includes important use
 
 Jam Find's big picture: main parts, how they talk, data flow, key assumptions, and links to our important resources (Design Doc).
 
+![jam find system](https://github.com/user-attachments/assets/d7b5c124-591b-4c14-a464-1cb995bdbb5a)
+
 **Developer Setup & Project Conventions**
 
 Step-by-step: how to get the code, set it up, run it, and where things live in the repo.
