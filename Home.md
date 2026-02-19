@@ -26,7 +26,7 @@ A concise summary of the most important working rules for our team:
 - **Testing Plan & How to Run Tests** - What we test (unit, integration, manual checks), test data, and how to run everything.
   
 - **Branching & Release** - 
-<br> We will manage our workflows using feature branches. Anytime a team member wants to work on a feature or bug, they will create a new branch off the main branch, ensuring they pull the latest changes to their local main branch. Once they are finished with their code, they will push the branch to the Jam Find repo and submit a Pull-Request.
+ <br> We will manage our workflows using feature branches. Anytime a team member wants to work on a feature or bug, they will create a new branch off the main branch, ensuring they pull the latest changes to their local main branch. Once they are finished with their code, they will push the branch to the Jam Find repo and submit a Pull-Request.
   
 - **Coding Review** - When and how our code reviewed, using pull-requests, formal review sessions, pair-programming, etc.
   
@@ -37,11 +37,21 @@ A concise summary of the most important working rules for our team:
 
 Jam Find's requirements in condensed form. This wiki page includes important user stories, features or detailed specifications, metrics (e.g., responsiveness, reliability, projected number of users), project risks, plus links to important resources (Requirements Doc).
 
-**System Design (with diagrams)**
+ **System Design (with diagrams)**
 
-Jam Find's big picture: main parts, how they talk, data flow, key assumptions, and links to our important resources (Design Doc).
+ Jam Find's big picture: main parts, how they talk, data flow, key assumptions, and links to our important resources (Design Doc).
 
-![jam find system](https://github.com/user-attachments/assets/d7b5c124-591b-4c14-a464-1cb995bdbb5a)
+ <br> Our current system architecture consists of the following:  
+>NOTE: We are currently strictly focusing on developing the web application 
+  - Backend: _FastAPI_ - Handles API requests, core business logic, and coordination between the core services.
+  - Frontend: _React with Vite, Chakra UI_ - Responsible for UI/UX and client-side state/context handling. Communicates with backend services and Firebase Auth via SDKs and custom API calls.
+  - Database: _Google Firestore DB_ - Stores application data such as user profiles, posts, and messages using NOSQL collections, documents, and fields
+  - Data Storage: _Google Firebase Storage_ - Stores user uploaded media such as photos, videos, and audio files. Controlled using authentication, firebase rules, and backend logic.
+  - Authentication: _Google Firebase Authentication_ - Facilitates safe user registration, login and token management for authenticating requests.
+><br> <p align="center">System Architecture Diagram:</p>
+>
+>![jam find system](https://github.com/user-attachments/assets/d7b5c124-591b-4c14-a464-1cb995bdbb5a)
+
 
 **Developer Setup & Project Conventions**
 
