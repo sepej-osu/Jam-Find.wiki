@@ -16,13 +16,17 @@ Jam Find aims to solve this issue by giving musicians a simple and modern platfo
 
 A concise summary of the most important working rules for our team:
 
-- **Team Communication Standards** - Summary of CS461 policy.
+- **Team Communication Standards**
+<br>Our primary communication channel is our Discord server. We will discuss all updates and issues on there. All team members are expected to review messages daily and respond within 24 hours, maintaining and supporting a collaborative, respectful and clear communication style. Team Members are also expected to update our project Trello board as they start, complete, or work on project tasks.
+<br>Discord: [https://discord.gg/ErPZWvdM ](https://discord.gg/ErPZWvdM )
+
   
 - **Coding Standards** - Language/style guides, linting, formatting, comments, etc.
   
 - **Testing Plan & How to Run Tests** - What we test (unit, integration, manual checks), test data, and how to run everything.
   
-- **Branching & Release** - Jam Find Git flow, versioning, tagging, release checklist.
+- **Branching & Release** - 
+<br> We will manage our workflows using feature branches. Anytime a team member wants to work on a feature or bug, they will create a new branch off the main branch, ensuring they pull the latest changes to their local main branch. Once they are finished with their code, they will push the branch to the Jam Find repo and submit a Pull-Request.
   
 - **Coding Review** - When and how our code reviewed, using pull-requests, formal review sessions, pair-programming, etc.
   
