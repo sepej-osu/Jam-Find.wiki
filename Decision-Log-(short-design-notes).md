@@ -1,16 +1,26 @@
-Small entries with: the question, options, the choice, and why (date + owner). Prevents re-hashing old debates and shows your reasoning to graders.
+### Jam Find: Decision Log (Short Design Notes)
 
-How do you make decisions?
+**Feb 4, 2026 | User Filters**
+* **Decision:** Added **Gender** field to profiles.
+* **Reason:** Helps users find specific vocalists (male/female) or band members.
+* **Action:** Update profile schema and search UI.
 
-Why have you made the decisions you have made?
+**Feb 6, 2026 | Security & Access**
+* **Decision 1:** **Hash** all user media to prevent automated scraping.
+* **Decision 2:** **Lock** browsing; users must have a completed profile to view posts.
+* **Action:** Implement media hashing and "Profile Required" redirects.
 
-Why did you choose the tech stack?
+**Feb 12, 2026 | Testing**
+* **Decision:** Selected **Playwright** for E2E UI testing.
+* **Status:** Pending implementation.
 
-Why did you choose the database?
+**Feb 18, 2026 | UI/UX**
+* **Decision:** Added **Interactive Map UI** for posts with a radius slider.
+* **Reason:** Allows users to visually adjust their search area.
+* **Action:** Build the map component.
 
-Why did you choose the format?
-
-Why did you choose the framework(s)?
-
-Why did you choose the testing framework(s)?
-
+**Feb 19, 2026 | Geo-Data & Privacy**
+* **Decision 1:** Switched from floats to **GeoPoint** for type safety and indexing.
+* **Decision 2:** Enforced **5-mile** privacy minimum for user locations.
+* **Reason:** Protects exact home addresses of musicians.
+* **Action:** Refactor coordinates and obfuscate precise locations.
