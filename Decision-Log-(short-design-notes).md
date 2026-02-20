@@ -1,5 +1,3 @@
-## Jam Find: Decision Log (Short Design Notes)
-
 ### Small Entries ###
 **Jan 9, 2026 | Scope & Infrastructure**
 * **Decision:** Removed notifications/media from MVP; adopted Firebase and Docker.
