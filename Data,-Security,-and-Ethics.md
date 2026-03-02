@@ -13,17 +13,17 @@ Jam Find collects only the data necessary to allow musicians to connect and coll
 
 * Email address
 
-* Authentication credentials managed by Firebase
+* Authentication credentials managed by Firebase 
 
 * Unique User ID
 
 ## Profile Data
 
-* Instruments played
+* Instruments played and skill level for each
 
 * Preferred genres
 
-* Experience level
+* Years of Experience
 
 * Location
 
@@ -69,7 +69,7 @@ Security features include:
 
 * Authentication tokens required for protected API routes
 
-* Only authenticated users can create posts, send messages, and leave reviews
+* Only authenticated users can view profiles, create posts, send messages, and leave reviews
 
 Unauthorized users cannot access private user information.
 
@@ -108,7 +108,7 @@ Users interact through messaging and reviews. There is potential for misuse or h
 **Mitigation strategies include:**
 
 * Accounts are required for all interactions
-
+* A user rating and review system allows patterns of harassment, unreliability, or misconduct to be visible to others.
 * Future versions may include moderation tools
 
 ## Fair Access
