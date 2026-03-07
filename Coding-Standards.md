@@ -29,7 +29,7 @@
 - Chakra UI v3 design system for consistent styling
 - Component-based architecture
 
-### Theme Coding Standards
+##### Theme Coding Standards
 Following these standards ensures themes are consistent and will work for dark/light modes.
 
 ***Colors***
@@ -41,7 +41,7 @@ Following these standards ensures themes are consistent and will work for dark/l
 -  ```jam.textMuted```  secondary text
 -  ```jam.accent```     interactive accent (buttons, links, highlights)
 
-### Layout Standards
+##### Layout Standards
 Components created to display in the main body need to be wrapped with this styling:
 
 ```p={3} borderWidth="1px" borderColor="jam.border" borderRadius="lg" bg="jam.bg" boxShadow="md"```
