@@ -20,8 +20,6 @@ This page explains how to set up the JamFind project and the basic rules the tea
 
 * Postman or Insomnia for testing API endpoints
 
-* SQLite browser tool for viewing the database file
-
 ## Technology Stack
 
 * Backend uses FastAPI with Python
@@ -72,17 +70,15 @@ This page explains how to set up the JamFind project and the basic rules the tea
 
 5. The backend API runs on port 8000
 
-SQLite data is saved using a Docker volume, so data is not lost.
-
 ## Coding Conventions
 
-* Use clear and readable variable names
-
-* Keep functions small
-
-* Comment code when logic is not obvious
-
-* Follow existing project structure
+* Use clear, descriptive variable names.
+* In Python, use snake_case for variables and follow Pydantic conventions. When saving to Firestore, use CamelCase aliases.
+* Keep functions focused and concise.
+* Place utility functions in the `util` folder and services in the `services` folder.
+* Keep business logic out of backend models; use FastAPI validation in models.
+* Add comments to explain any non-obvious logic.
+* Always follow the existing project structure for files and folders.
 
 ## Branching and Collaboration
 
