@@ -31,6 +31,7 @@
 
 ### Theme Coding Standards
 Following these standards ensures themes are consistent and will work for dark/light modes.
+
 ***Colors***
 -  ```jam.bg```         page background
 -  ```jam.surface```    card / panel background
@@ -42,6 +43,7 @@ Following these standards ensures themes are consistent and will work for dark/l
 
 ### Layout Standards
 Components created to display in the main body need to be wrapped with this styling:
+
 ```p={3} borderWidth="1px" borderColor="jam.border" borderRadius="lg" bg="jam.bg" boxShadow="md"```
 
 **Backend:**
