@@ -27,6 +27,27 @@
 * **Reason:** Type safety and protection of exact user addresses.
 * **Action:** Refactor coordinates and apply privacy obfuscation.
 
+**Feb 28, 2026 | Home Page**
+* **Decision:** Team decided that the home page jumps you straight into the discovery feed.
+
+**Mar 1, 2026 | Data Structure**
+* **Decision:** Changed database from storing friendly text for instruments, genres, and post types to slugs for simplified API filtering/searching.
+* **Action:** Moved friendly name mapping to the front end.
+
+**Mar 4, 2026 | Search Scope**
+* **Decision:** Decided to leave out advanced search for posts in different locations.
+* **Reason:** Posts will only be visible in the user's area set in their profile.
+* **Status:** Team agreed this can be implemented later; not necessary for MVP.
+
+**Mar 5, 2026 | Geoqueries**
+* **Decision:** Switched from geohashes to multi-field queries for geo lookups (see [puf.io post](https://puf.io/posts/how-to-perform-geoqueries-on-firestore-somewhat-efficiently/)).
+* **Reason:** New Firestore queries are more efficient and cheaper than geohash-based.
+
+**Mar 6, 2026 | UI Theme**
+* **Decision:** Switched to **Chakra UI Theme Component** to improve usability.
+* **Reason:** Enables dark/light mode theme colors for the site.
+* **Action:** Integrate Chakra UI and implement theme toggling.
+
 ### Design Strategy & Rationales
 
 **How do we make decisions?**
