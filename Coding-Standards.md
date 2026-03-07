@@ -4,6 +4,7 @@
 - React with Vite
 - JavaScript (JSX) - no TypeScript currently
 - Chakra UI component library for UI
+- Chakra UI Theme component
 - Firebase SDK for authentication
 - React Router for navigation
 
@@ -27,6 +28,21 @@
 **Frontend:**
 - Chakra UI v3 design system for consistent styling
 - Component-based architecture
+
+### Theme Coding Standards
+Following these standards ensures themes are consistent and will work for dark/light modes.
+***Colors***
+-  ```jam.bg```         page background
+-  ```jam.surface```    card / panel background
+-  ```jam.subtle```     muted / secondary surface
+-  ```jam.border```     dividers and borders
+-  ```jam.text```       primary text
+-  ```jam.textMuted```  secondary text
+-  ```jam.accent```     interactive accent (buttons, links, highlights)
+
+### Layout Standards
+Components created to display in the main body need to be wrapped with this styling:
+```p={3} borderWidth="1px" borderColor="jam.border" borderRadius="lg" bg="jam.bg" boxShadow="md"```
 
 **Backend:**
 - Pydantic models with field aliasing (camelCase for API, snake_case internally)
