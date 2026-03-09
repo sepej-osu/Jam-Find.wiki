@@ -1,23 +1,182 @@
-Your key project requirements in condensed form. Include any important user stories, features or detailed specifications, metrics (e.g., responsiveness, reliability, projected number of users), project risks, plus links to important resources (Requirements Doc). Keeps the project feasible and ties testing back to intent.
+# Requirements and Scope
 
-**Project Scope**
+## Project Overview
+Jam Find is a web application that helps musicians discover nearby musicians and coordinate jam sessions or collaborations. Users can create posts describing the type of musicians they are looking for and communicate through direct messaging.
 
-What aspects of the problem does your project solve? What components of your project are being created that apply to the problem? What is currently out of scope but could be added beyond the base product?
+The goal of Jam Find is to reduce the friction musicians experience when trying to other musicians in their local area.
 
-What are the functional requirements of your project? What are the non-functional requirements of your project?
+---
 
-What are the user stories in your project?
- 
-Ex. As a beginner hiker, I want recommendations that match my fitness level so I can hike safely. (For a hiking recommendation app)
+# Project Scope
 
-What are key metrics needed for your finished project?
+## Problem Being Solved
+Musicians often struggle to find collaborators in their local area. Existing tools such as social media groups or classified websites and craiglist are not designed specifically for musicians and lack meaningful filters.
 
-Ex. Performance | Page load time >2 seconds
+Jam Find solves this problem by providing:
 
-What are the risks of your project?
+- Location-based musician discovery
+- Structured posts for jam opportunities
+- Direct messaging between musicians
+- Profiles with relevant information
 
-Ex. Inaccurate ML Recommendations
-Impact: Users won't trust the product
-Mitigation: Start with algorithmic, standard scoring and then add ML elements
+This allows users to quickly find nearby collaborators who share similar musical interests.
 
-Add links
+---
+
+## In Scope (Current MVP)
+
+The current version of Jam Find includes the following core features:
+
+### User Accounts
+- User registration and authentication
+- User profile creation and editing
+- Ability to specify instruments and genres
+
+### Posts
+- Users can create posts describing jam opportunities
+- Posts include:
+  - Title
+  - Description
+  - Location
+  - Timestamp
+  - Likes
+- Posts appear in a discovery feed
+
+### Location-Based Discovery
+- Users can view posts within a geographic radius
+- Users can edit the radius size
+- Posts are filtered using geoqueries
+
+### Messaging
+- Users can message each other from posts or profiles
+- Messaging supports:
+  - Creating conversations
+  - Viewing message threads
+  - Sending messages
+
+### Application Architecture
+- React + Vite frontend
+- Firebase Authentication
+- Firestore database
+- Location-based queries
+
+---
+
+## Out of Scope (Current Version)
+
+The following features are not included in the current MVP but may be added in future iterations:
+
+- Audio or video uploads
+- User reviews or rating systems
+- Group messaging
+- Push notifications
+- Native mobile applications
+- Advanced musician recommendation algorithms
+- Admin moderation dashboards
+
+---
+
+# Functional Requirements
+
+## User Management
+The system must allow users to:
+
+- Create an account
+- Log in securely
+- Create and edit a user profile
+
+## Posts
+The system must allow users to:
+
+- Create jam session posts
+- View posts in a discovery feed
+- Open individual posts to view details
+
+## Messaging
+The system must allow users to:
+
+- Start a conversation with another user
+- Send messages
+- View conversation threads
+
+## Location Filtering
+The system must:
+
+- Associate each post with a geographic location
+- Allow filtering of posts within a specified radius
+
+---
+
+# Non-Functional Requirements
+
+## Performance
+
+| Feature | Target |
+|-------|------|
+| Feed load time | < 2 seconds |
+| Message send latency | < 1 second |
+| Geoquery response time | < 500 ms |
+
+
+## Reliability
+
+- System uptime target: **99% availability**
+- Failed requests should remain below **1%**
+
+## Security
+
+- Users must be authenticated before posting or messaging
+- Access control must be enforced through backend rules
+- Sensitive user data must be stored securely
+
+## Usability
+
+- A new user should be able to create a post in **under 2 minutes**
+- Navigation between feed, post creation, and messaging should be intuitive
+
+---
+
+# User Stories
+
+### Discovery
+As a musician, I want to see posts from nearby users so that I can connect and collaborate with them.
+
+### Posting
+As a musician, I want to create a jam session post so that other musicians can join my project.
+
+### Messaging
+As a musician, I want to message another user so we can coordinate a collaboration.
+
+### Profile
+As a musician, I want to create a profile with my instruments and genres so others can determine compatibility.
+
+---
+
+# Key Metrics
+
+| Metric | Target |
+|------|------|
+| Feed load time | < 2 seconds |
+| Message delivery latency | < 1 second |
+| Geoquery response time | < 500 ms |
+| Error rate | < 1% |
+| Supported users | 200–400 MAU |
+
+---
+
+# Project Risks
+
+## Geoquery Performance
+**Risk:** Location queries may become slower as the number of posts increases.  
+**Impact:** Feed loading delays.  
+**Mitigation:** Use indexed geolocation fields and limit query radius.
+
+## Messaging Read Costs
+**Risk:** Messaging may generate high numbers of Firestore reads.  
+**Impact:** Free-tier limits may be exceeded.  
+**Mitigation:** Optimize read patterns and reduce unnecessary queries.
+
+## Low User Density
+**Risk:** If there are few users in a region, the platform becomes less useful.  
+**Impact:** Reduced user engagement.  
+**Mitigation:** Focus on local communities during early adoption.
