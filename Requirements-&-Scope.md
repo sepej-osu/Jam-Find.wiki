@@ -1,4 +1,4 @@
-# Requirements and Scope
+
 
 ## Project Overview
 Jam Find is a web application that helps musicians discover nearby musicians and coordinate jam sessions or collaborations. Users can create posts describing the type of musicians they are looking for and communicate through direct messaging.
