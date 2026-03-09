@@ -6,8 +6,6 @@ This wiki is the single source of truth for the Jam Find project.
 
 ---
 
-## Required
-
 - [Project Overview & Goals](Project-Overview-and-Goals) — The problem musicians face finding collaborators, who Jam Find helps, and the success checklist for core features (accounts, profiles, posts, search, messaging).
 - [Team Standards for Development](Team-Standards-for-Development) — Working rules covering Discord communication, React/FastAPI coding standards, pytest testing, feature branch workflow, PR review policy, and our manual CI/CD pipeline.
 - [Requirements & Scope](Requirements-&-Scope) — Jam Find's MVP features in condensed form: user accounts, profiles, location-based post discovery, direct messaging, and the architecture behind them.
@@ -16,11 +14,6 @@ This wiki is the single source of truth for the Jam Find project.
 - [Decision Log (short design notes)](Decision-Log-(short-design-notes)) — Dated entries covering key choices like MVP scope cuts, switching to GeoPoint, adopting Chakra UI theming, and selecting Playwright for E2E testing.
 - [Release Plan & Notes (milestones/demos)](Release-Plan-&-Notes-(milestones-demos)) — Sprint-by-sprint breakdown: what was built, how to test it, and known issues from account setup through MVP launch at Jamfind.com.
 - [Handoff, Reflection, and Future Work](Handoff,-Reflection,-and-Future-Work) — Current limitations (no real-time messaging, no dark mode), lessons learned, and future work like zipcode search and media uploads.
-
----
-
-## Recommended
-
 - [Data, Security, and Ethics](Data,-Security,-and-Ethics) — What Jam Find collects (profiles, location, messages), how Firebase Auth protects it, and what sensitive data we deliberately do not store.
 - [API Docs](API-Docs) — OpenAPI spec for all Jam Find endpoints: profiles, posts, messaging, and Firebase Bearer token authentication.
 - [Observability](Observability) — Where to find frontend and backend logs, how to trace Firestore queries, and what to check first when something breaks.
