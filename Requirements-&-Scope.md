@@ -78,18 +78,19 @@ The following features are not included in the current MVP but may be added in f
 
 # Functional Requirements
 
-## User Management
+## Profile Management
 The system must allow users to:
 
 - Create an account
 - Log in securely
 - Create and edit a user profile
+- Set attributes such as genres, instruments + skill on their profiles
 
 ## Posts
 The system must allow users to:
 
-- Create jam session posts
-- View posts in a discovery feed
+- Create Posts 
+- View posts from other users in a discovery feed
 - Open individual posts to view details
 
 ## Messaging
@@ -125,7 +126,7 @@ The system must:
 
 ## Security
 
-- Users must be authenticated before posting or messaging
+- Users must be authenticated before posting, messaging, or viewing profiles
 - Access control must be enforced through backend rules
 - Sensitive user data must be stored securely
 
@@ -140,15 +141,18 @@ The system must:
 
 ### Discovery
 As a musician, I want to see posts from nearby users so that I can connect and collaborate with them.
+As a traveling musician, I want to be able to view and create posts in different locations.
 
 ### Posting
 As a musician, I want to create a jam session post so that other musicians can join my project.
+As a musician, I want to be able to create a post just for sharing music/content.
 
 ### Messaging
 As a musician, I want to message another user so we can coordinate a collaboration.
 
 ### Profile
 As a musician, I want to create a profile with my instruments and genres so others can determine compatibility.
+As a musician, I want to be able to update my profile if I learn a new instrument.
 
 ---
 
