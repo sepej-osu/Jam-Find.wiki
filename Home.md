@@ -39,18 +39,7 @@ Jam Find's requirements in condensed form. This wiki page includes important use
 
  **System Design (with diagrams)**
 
- Jam Find's big picture: main parts, how they talk, data flow, key assumptions, and links to our important resources (Design Doc).
 
- <br> Our current system architecture consists of the following:  
->NOTE: We are currently strictly focusing on developing the web application 
-  - Backend: _FastAPI_ - Handles API requests, core business logic, and coordination between the core services.
-  - Frontend: _React with Vite, Chakra UI_ - Responsible for UI/UX and client-side state/context handling. Communicates with backend services and Firebase Auth via SDKs and custom API calls.
-  - Database: _Google Firestore DB_ - Stores application data such as user profiles, posts, and messages using NOSQL collections, documents, and fields
-  - Data Storage: _Google Firebase Storage_ - Stores user uploaded media such as photos, videos, and audio files. Controlled using authentication, firebase rules, and backend logic.
-  - Authentication: _Google Firebase Authentication_ - Facilitates safe user registration, login and token management for authenticating requests.
-><br> <p align="center">System Architecture Diagram:</p>
->
->![jam find system](https://github.com/user-attachments/assets/d7b5c124-591b-4c14-a464-1cb995bdbb5a)
 
 
 **Developer Setup & Project Conventions**
