@@ -38,6 +38,6 @@ Jam Find has three main parts:
 - Location lookups are cache-first (resolve ZIP -> store/reuse location data).
 
 ## Important Resources (Design Doc Links)
-
+- **Design Doc:** https://docs.google.com/document/d/1T3eddKEBdf7z_gapZrL8JypLxvf6mmUQ8l19qYOlgXY/edit?usp=sharing
 - **Main repo README:** `README.md`
 - **Backend setup/docs:** `backend/README.md`
