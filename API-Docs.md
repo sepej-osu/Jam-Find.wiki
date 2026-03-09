@@ -20,8 +20,7 @@ info:
                 authentication via Firebase tokens passed as Bearer tokens."
   version: 1.0.0
   contact:
-    name: Raul Preciado (raulp93@gmail.com) and Joseph Sepe (josephsepe@gmail.com)
-  license:
+    name: Raul Preciado @raulp93 and Joseph Sepe @sepej-osu
     name: TBD
 
 servers:
