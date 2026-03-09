@@ -1,5 +1,3 @@
-# Team Standards for Development
-
 Owner: TBD | Last updated: 2026-03-09 | Status: Active
 
 A concise summary of the most important working rules for the Jam Find team.

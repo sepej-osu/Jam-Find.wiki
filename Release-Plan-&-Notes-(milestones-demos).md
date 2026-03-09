@@ -1,5 +1,3 @@
-# Release Plan & Notes (milestones/demos)
-
 Owner: TBD | Last updated: 2026-03-09 | Status: Active
 
 ## Overview

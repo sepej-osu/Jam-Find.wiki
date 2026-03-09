@@ -1,5 +1,3 @@
-# Jam Find Wiki
-
 Owner: TBD | Last updated: 2026-03-09 | Status: Active
 
 This wiki is the single source of truth for the Jam Find project.
