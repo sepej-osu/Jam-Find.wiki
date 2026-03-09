@@ -1,12 +1,42 @@
-# System Design (with diagrams)
 
-Owner: TBD | Last updated: 2026-03-09 | Status: Active
+## Big Picture
 
-## System Design
+> System Architecture Diagram
 
-- Backend: FastAPI - Handles API requests, core business logic, and coordination between the core services.
-- Frontend: React with Vite, Chakra UI - Responsible for UI/UX and client-side state/context handling. Communicates with backend services and Firebase Auth    via SDKs and custom API calls.
-- Database: Google Firestore DB - Stores application data such as user profiles, posts, and messages using NOSQL collections, documents, and fields
-- Data Storage: Google Firebase Storage - Stores user uploaded media such as photos, videos, and audio files. Controlled using authentication, firebase rules, and backend logic.
-- Authentication: Google Firebase Authentication - Facilitates safe user registration, login and token management for authenticating requests.
+![jam find system](https://github.com/user-attachments/assets/4dd9a890-4dd5-49d9-9a3f-17c137c979b5)
 
+Jam Find has three main parts:
+
+- **Frontend (React/Vite/Chakra UI)**: what users interact with (feed, profile, posts, messages).
+- **Backend API (FastAPI)**: handles app logic, validation, auth checks, and database access.
+- **Firebase Services**:
+  - **Firebase Auth** for login + identity tokens
+  - **Firestore** for app data (profiles, posts, conversations/messages)
+  - **Storage** for media URLs/files (Not implemented at the moment)
+
+## How They Talk
+- Frontend sends HTTP requests to FastAPI (`/api/v1/...`).
+- Frontend includes Firebase ID token in `Authorization: Bearer <token>`.
+- Backend verifies token with Firebase Admin before protected actions.
+- Backend reads/writes to Firestore and returns JSON responses to frontend.
+
+## Main Data Flow
+
+1. User does stuff in the frontend (create post, open feed, send message).
+2. Frontend service calls backend endpoint.
+3. Backend validates request + user access.
+4. Backend queries/updates Firestore.
+5. Backend responds with normalized data.
+6. Frontend updates its UI States
+
+## Key Assumptions
+
+- All routes require authenticated users except for registration and login pages.
+- Ownership rules are enforced server-side for sensitive actions (like editing/deleting your own profile/post).
+- Firestore is the source of truth for core app data.
+- Location lookups are cache-first (resolve ZIP -> store/reuse location data).
+
+## Important Resources (Design Doc Links)
+
+- **Main repo README:** `README.md`
+- **Backend setup/docs:** `backend/README.md`
