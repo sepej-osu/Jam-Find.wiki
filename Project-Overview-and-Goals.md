@@ -1,4 +1,7 @@
 # Project Overview and Goals
+
+Owner: TBD | Last updated: 2026-03-09 | Status: Active
+
 ## Project Overview
 
 Many musicians have a hard time finding other people to play music with. They often use social media, flyers, or websites that are not built specifically for musicians. These options can be slow, unorganized, and hard to filter. Some websites also require payment to send messages, which makes it harder for people to connect. Jam Find is a web application that helps musicians find and connect with other musicians. Users can create a profile, share what instruments they play, list their genres and skill level, and set their location. They can create posts looking for collaborators and send messages to other users.

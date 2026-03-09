@@ -1,6 +1,8 @@
+# System Design (with diagrams)
 
-**System Design**
+Owner: TBD | Last updated: 2026-03-09 | Status: Active
 
+## System Design
 
 - Backend: FastAPI - Handles API requests, core business logic, and coordination between the core services.
 - Frontend: React with Vite, Chakra UI - Responsible for UI/UX and client-side state/context handling. Communicates with backend services and Firebase Auth    via SDKs and custom API calls.

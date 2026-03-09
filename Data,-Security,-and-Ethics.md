@@ -1,4 +1,7 @@
 # Data, Security, and Ethics
+
+Owner: TBD | Last updated: 2026-03-09 | Status: Active
+
 ## Overview
 
 Jam Find is designed to help musicians connect safely and responsibly. Even as a student project, we take data protection, privacy, and ethical design seriously. This page explains what data we collect, how we protect it, and how we reduce potential risks.

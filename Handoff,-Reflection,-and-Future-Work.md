@@ -1,4 +1,6 @@
-## Handoff, Reflection, and Future Work
+# Handoff, Reflection, and Future Work
+
+Owner: TBD | Last updated: 2026-03-09 | Status: Active
 
 ---
 

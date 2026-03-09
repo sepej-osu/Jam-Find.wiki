@@ -1,5 +1,8 @@
+# Release Plan & Notes (milestones/demos)
 
-# Overview
+Owner: TBD | Last updated: 2026-03-09 | Status: Active
+
+## Overview
 
 Jam Find is being developed in structured sprints. Each sprint builds toward our Final Alpha (MVP) release. The main focus of this term is delivering a stable and fully functional core application. The UI may still be improving, but the backend and main features must be stable and reliable.
 

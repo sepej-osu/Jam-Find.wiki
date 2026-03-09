@@ -1,3 +1,7 @@
+# Observability
+
+Owner: TBD | Last updated: 2026-03-09 | Status: Active
+
 ## Observability Practices
 
 ### Frontend

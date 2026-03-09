@@ -1,4 +1,9 @@
-### Small Entries ###
+# Decision Log (short design notes)
+
+Owner: TBD | Last updated: 2026-03-09 | Status: Active
+
+## Entries
+
 **Jan 9, 2026 | Scope & Infrastructure**
 * **Decision:** Removed notifications/media from MVP; adopted Firebase and Docker.
 * **Reason:** Focus on core connectivity and environment consistency.

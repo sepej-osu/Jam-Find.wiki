@@ -1,4 +1,8 @@
-# Overview
+# Developer Setup & Project Conventions
+
+Owner: TBD | Last updated: 2026-03-09 | Status: Active
+
+## Overview
 
 This page explains how to set up the JamFind project and the basic rules the team follows when working on the code.
 
