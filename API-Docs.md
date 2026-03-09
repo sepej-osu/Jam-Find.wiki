@@ -14,9 +14,10 @@ All endpoints require authentication via Firebase tokens passed as Bearer tokens
 openapi: 3.1.0
 info:
   title: Jam Find API
-  description: "A social music platform API for connecting musicians and finding jam sessions. This API allows users to create profiles with
-                instruments and genres, discover other musicians, post about jam sessions or band openings, like posts, and communicate through 
-                 messages and conversations. All endpoints require authentication via Firebase tokens passed as Bearer tokens."
+  description: "A social music platform API for connecting musicians and finding jam sessions. This API allows users
+                to create profiles with instruments and genres, discover other musicians, post about jam sessions or
+                band openings, like posts, and communicate through messages and conversations. All endpoints require
+                authentication via Firebase tokens passed as Bearer tokens."
   version: 1.0.0
   contact:
     name: Raul Preciado (raulp93@gmail.com) and Joseph Sepe (josephsepe@gmail.com)
