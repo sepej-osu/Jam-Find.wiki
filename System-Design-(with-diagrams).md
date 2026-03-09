@@ -1,20 +1,10 @@
-The big picture: main parts, how they talk, data flow, key assumptions, and links to important resources (Design Doc). Builds a shared mental model so teammates and reviewers can follow your design.
-Key Feature Designs (optional) - As new features are added, record the specific design changes that were necessary to add the feature. Useful for testing, release notes, etc.
 
 **System Design**
 
-What is the tech stack for your project? What is the front end made with? Backend? Database layer? External integrations?
 
-The system/architecture diagram should include how these connect to each other and how the system works together.
+- Backend: FastAPI - Handles API requests, core business logic, and coordination between the core services.
+- Frontend: React with Vite, Chakra UI - Responsible for UI/UX and client-side state/context handling. Communicates with backend services and Firebase Auth    via SDKs and custom API calls.
+- Database: Google Firestore DB - Stores application data such as user profiles, posts, and messages using NOSQL collections, documents, and fields
+- Data Storage: Google Firebase Storage - Stores user uploaded media such as photos, videos, and audio files. Controlled using authentication, firebase rules, and backend logic.
+- Authentication: Google Firebase Authentication - Facilitates safe user registration, login and token management for authenticating requests.
 
-How does the data flow?
-
-What are some steps on how the user flows through the project at each step?
-
-What are some key assumptions that help the project become feasible?
-
-What are the core components? How does the database work? How do the APIs work?
-
-What are the different features and what are the technical components of each feature?
-
-Provide some links
