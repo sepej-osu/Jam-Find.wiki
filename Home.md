@@ -15,4 +15,5 @@ This wiki is the single source of truth for the Jam Find project.
 - [Data, Security, and Ethics](Data,-Security,-and-Ethics) — What Jam Find collects (profiles, location, messages), how Firebase Auth protects it, and what sensitive data we deliberately do not store.
 - [API Docs](API-Docs) — OpenAPI spec for all Jam Find endpoints: profiles, posts, messaging, and Firebase Bearer token authentication.
 - [Observability](Observability) — Where to find frontend and backend logs, how to trace Firestore queries, and what to check first when something breaks.
+- [User Guide](Jam%20Find%20Archive%20-%20User%20Guide-Wiki-Version.pdf) — Step-by-step walkthrough of Jam Find for end users: registration, profile setup, creating posts, discovering musicians, and messaging.
 
