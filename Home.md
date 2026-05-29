@@ -1,4 +1,4 @@
-Owner: TBD | Last updated: 2026-03-09 | Status: Active
+Owner: Raul Preciado & Joseph Sepe | Last updated: 2026-05-28 | Status: Active
 
 This wiki is the single source of truth for the Jam Find project.
 
