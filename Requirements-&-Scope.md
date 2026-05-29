@@ -50,6 +50,7 @@ The current version of Jam Find includes the following core features:
 ### Messaging
 - Users can message each other from posts or profiles
 - Messaging supports:
+  - Real-time interaction
   - Creating conversations
   - Viewing message threads
   - Sending messages
