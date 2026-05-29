@@ -13,7 +13,7 @@ Jam Find has three main parts:
 - **Firebase Services**:
   - **Firebase Auth** for login + identity tokens
   - **Firestore** for app data (profiles, posts, conversations/messages)
-  - **Storage** for media URLs/files (Not implemented at the moment)
+  - **Storage** for media files (post photos, post audio samples, and profile media)
 
 ## How They Talk
 - Frontend sends HTTP requests to FastAPI (`/api/v1/...`).

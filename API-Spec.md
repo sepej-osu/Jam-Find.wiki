@@ -298,6 +298,20 @@ components:
           format: date-time
           description: Profile last update timestamp
           example: "2024-03-08T14:22:45Z"
+        averageRating:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 5
+          nullable: true
+          description: Average star rating from user reviews
+          example: 4.2
+        reviewCount:
+          type: integer
+          minimum: 0
+          nullable: true
+          description: Total number of reviews received
+          example: 12
       additionalProperties: false
 
     # Post Schemas
@@ -337,13 +351,24 @@ components:
             type: string
           description: Associated genres
           example: ["blues", "rock"]
-        media:
-          type: array
-          items:
-            type: string
-            format: uri
-          description: URLs to media files (images, audio, video)
-          example: ["https://example.com/audio/sample.mp3"]
+        photoUrl:
+          type: string
+          format: uri
+          nullable: true
+          description: URL to the post's photo in Firebase Storage
+          example: "https://storage.googleapis.com/.../photo.jpg"
+        photoThumbUrl:
+          type: string
+          format: uri
+          nullable: true
+          description: URL to the generated photo thumbnail
+          example: "https://storage.googleapis.com/.../photo_thumb.jpg"
+        songUrl:
+          type: string
+          format: uri
+          nullable: true
+          description: URL to the post's audio sample in Firebase Storage
+          example: "https://storage.googleapis.com/.../sample.mp3"
       additionalProperties: false
 
     PostResponse:
@@ -411,12 +436,24 @@ components:
           items:
             type: string
           example: ["blues", "rock"]
-        media:
-          type: array
-          items:
-            type: string
-            format: uri
-          example: ["https://example.com/audio/sample.mp3"]
+        photoUrl:
+          type: string
+          format: uri
+          nullable: true
+          description: URL to the post's photo
+          example: "https://storage.googleapis.com/.../photo.jpg"
+        photoThumbUrl:
+          type: string
+          format: uri
+          nullable: true
+          description: URL to the generated photo thumbnail
+          example: "https://storage.googleapis.com/.../photo_thumb.jpg"
+        songUrl:
+          type: string
+          format: uri
+          nullable: true
+          description: URL to the post's audio sample
+          example: "https://storage.googleapis.com/.../sample.mp3"
         likes:
           type: integer
           minimum: 0
@@ -563,6 +600,89 @@ components:
           format: date-time
           description: Message creation timestamp
           example: "2024-03-08T09:30:00Z"
+      additionalProperties: false
+
+    # Review Schemas
+    ReviewCreate:
+      type: object
+      required:
+        - rating
+      properties:
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: Star rating from 1 (lowest) to 5 (highest)
+          example: 4
+        text:
+          type: string
+          maxLength: 1000
+          nullable: true
+          description: Optional text review
+          example: "Great musician, very easy to collaborate with!"
+      additionalProperties: false
+
+    ReviewResponse:
+      type: object
+      required:
+        - reviewId
+        - reviewerId
+        - reviewerFirstName
+        - reviewerLastName
+        - rating
+        - createdAt
+      properties:
+        reviewId:
+          type: string
+          description: Unique review identifier
+          example: "review_abc123"
+        reviewerId:
+          type: string
+          description: Firebase UID of the reviewer
+          example: "user_789xyz"
+        reviewerFirstName:
+          type: string
+          description: Reviewer's first name
+          example: "Jane"
+        reviewerLastName:
+          type: string
+          description: Reviewer's last name
+          example: "Smith"
+        reviewerProfilePicUrl:
+          type: string
+          format: uri
+          nullable: true
+          description: Reviewer's profile picture URL
+          example: "https://example.com/profiles/user_789xyz.jpg"
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: Star rating
+          example: 4
+        text:
+          type: string
+          nullable: true
+          description: Review text
+          example: "Great musician, very easy to collaborate with!"
+        createdAt:
+          type: string
+          format: date-time
+          description: Review creation timestamp
+          example: "2024-03-10T09:00:00Z"
+      additionalProperties: false
+
+    PaginatedReviewsResponse:
+      type: object
+      properties:
+        reviews:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewResponse'
+        nextPageToken:
+          type: string
+          nullable: true
+          description: Token for fetching the next page
       additionalProperties: false
 
     # Error Responses
@@ -769,6 +889,235 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error409'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error500'
+
+    delete:
+      summary: Delete a user account
+      description: Permanently delete the authenticated user's account. Cascades to mark the user's reviews as "Deleted User", delete reviews left against the user, and remove their media from Firebase Storage.
+      tags:
+        - Profiles
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Firebase UID of the user to delete
+      responses:
+        '204':
+          description: Account deleted successfully
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error401'
+        '404':
+          description: Profile not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error404'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error500'
+
+  /profiles/{userId}/reviews:
+    get:
+      summary: List reviews for a user
+      description: Retrieve a paginated list of reviews for a given user profile.
+      tags:
+        - Reviews
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Firebase UID of the reviewed user
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 10
+          description: Maximum number of reviews to return
+        - name: last_doc_id
+          in: query
+          schema:
+            type: string
+          description: Document ID for pagination
+      responses:
+        '200':
+          description: Reviews retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReviewsResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error401'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error404'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error500'
+
+    post:
+      summary: Create a review for a user
+      description: Submit a star rating and optional text review for another user. Users cannot review themselves or submit duplicate reviews.
+      tags:
+        - Reviews
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Firebase UID of the user being reviewed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewCreate'
+            example:
+              rating: 4
+              text: "Great musician, very easy to collaborate with!"
+      responses:
+        '201':
+          description: Review created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewResponse'
+        '400':
+          description: Invalid input or self-review attempt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error400'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error401'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error404'
+        '409':
+          description: Reviewer has already submitted a review for this user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error409'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error500'
+
+  /profiles/{userId}/reviews/{reviewId}:
+    get:
+      summary: Get a single review
+      description: Retrieve a specific review by its ID.
+      tags:
+        - Reviews
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Firebase UID of the reviewed user
+        - name: reviewId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique review identifier
+      responses:
+        '200':
+          description: Review retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error401'
+        '404':
+          description: Review not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error404'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error500'
+
+    delete:
+      summary: Delete a review
+      description: Delete a review. Only the original reviewer can delete their own review.
+      tags:
+        - Reviews
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Firebase UID of the reviewed user
+        - name: reviewId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique review identifier
+      responses:
+        '204':
+          description: Review deleted successfully
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error401'
+        '404':
+          description: Review not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error404'
         '500':
           description: Server error
           content:
@@ -1247,6 +1596,49 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error500'
 
+    delete:
+      summary: Delete a conversation
+      description: Delete a conversation and all its associated messages. Only active participants can delete a conversation.
+      tags:
+        - Conversations
+      parameters:
+        - name: conversationId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique conversation identifier
+      responses:
+        '204':
+          description: Conversation deleted successfully
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error401'
+        '403':
+          description: Forbidden — user is not a participant in this conversation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+        '404':
+          description: Conversation not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error404'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error500'
+
   /conversations/{conversationId}/messages:
     post:
       summary: Send a message
@@ -1378,6 +1770,8 @@ tags:
     description: Conversation and messaging endpoints
   - name: Messages
     description: Message endpoints within conversations
+  - name: Reviews
+    description: User review and rating endpoints
 ```
 
 ---

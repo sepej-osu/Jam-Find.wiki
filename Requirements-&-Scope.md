@@ -54,10 +54,17 @@ The current version of Jam Find includes the following core features:
   - Viewing message threads
   - Sending messages
 
+### Media & Reviews
+- Users can attach a photo and an audio sample to posts
+- Photo thumbnails are generated and displayed in the feed
+- Users can leave star ratings and text reviews on other users' profiles
+- Review aggregates (average rating, review count) are maintained on each profile
+
 ### Application Architecture
 - React + Vite frontend
 - Firebase Authentication
 - Firestore database
+- Firebase Storage for post and profile media
 - Location-based queries
 
 ---
@@ -66,8 +73,6 @@ The current version of Jam Find includes the following core features:
 
 The following features are not included in the current MVP but may be added in future iterations:
 
-- Audio or video uploads
-- User reviews or rating systems
 - Group messaging
 - Push notifications
 - Native mobile applications
@@ -85,6 +90,7 @@ The system must allow users to:
 - Log in securely
 - Create and edit a user profile
 - Set attributes such as genres, instruments + skill on their profiles
+- Delete their account, which cascades: marks the user's reviews as "Deleted User", deletes reviews left against the user, and removes their media from Firebase Storage
 
 ## Posts
 The system must allow users to:
@@ -92,6 +98,8 @@ The system must allow users to:
 - Create Posts 
 - View posts from other users in a discovery feed
 - Open individual posts to view details
+- Attach a photo (with generated thumbnail) and an audio sample to a post
+- Delete their own posts, with associated media removed from Firebase Storage
 
 ## Messaging
 The system must allow users to:
@@ -99,6 +107,7 @@ The system must allow users to:
 - Start a conversation with another user
 - Send messages
 - View conversation threads
+- Delete a conversation, including cascading deletion of all associated messages
 
 ## Location Filtering
 The system must:
