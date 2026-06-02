@@ -25,14 +25,13 @@ Owner: TBD | Last updated: 2026-03-09 | Status: Active
 ### **What Works Well?**
 
 Core connectivity and search features are stable.
-The MVP is functional for user discovery and profile management.
+The Final Archive is functional for user discovery, profile management, messaging, user reviews and media uploads/viewing.
 
 ---
 
 ### **Current Limitations**
 
-Messaging requires a page refresh to see new messages.
-Advanced search features (e.g., searching by zipcode) and media uploading are not included in the MVP.
+Reporting posts and users is not yet implemented. This should be implemented before going live for user safety.
 
 ---
 
@@ -45,9 +44,9 @@ Advanced search features (e.g., searching by zipcode) and media uploading are no
 ### **If You Had Two More Weeks...**
 
 We would have implemented:
-- Instant messaging (real-time updates)
+- Admin Dashboard to control reported users and posts
 - Advanced search features such as searching by zipcode
-- Media uploading for posts and profiles
+- YouTube and Spotify embeds in posts
 
 ---
 
@@ -58,9 +57,8 @@ We would have implemented:
 - Zipcode searching for posts in different locations
 
 **Long term:**
-- Expand media upload capabilities
-- Improve real-time features
-- Enhance search and filtering options
+- Expand media upload capabilities to show progress
+- Enhance search and filtering options to find specific users
 - Reporting system/dashboard for posts and profiles
 
 ---
